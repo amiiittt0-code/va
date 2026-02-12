@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Heart 💌</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* 💌 Envelope */
+.envelope {
+  width: 220px;
+  height: 150px;
+  background: #ff4d6d;
+  margin: 40px auto;
+  position: relative;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff758f;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* ❤️ Heart burst */
+.heart-burst {
+  position: fixed;
+  font-size: 22px;
+  animation: burst 2s ease forwards;
+}
+
+@keyframes burst {
+  to {
+    transform: translateY(-200px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* 🔐 Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* Letter */
+#letter-content {
+  margin-top: 25px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  color: #800f2f;
+  min-height: 180px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>💖 A Message For You 💖</h2>
+<p>Tap the envelope to open 🥰</p>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+</div>
+
+<!-- Letter -->
+<div id="letter-content"></div>
+
+<a href="proposal.html" id="nextBtn" class="btn hidden">One Last Question ➡️</a>
+
+</div>
+
+<!-- 🔐 Password Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>Security Check ❤️</h3>
+    <p>When is our anniversary? 🥰</p>
+    <input type="password" id="pass" placeholder="Enter date (2902)">
+    <br><br>
+    <button class="btn" onclick="checkPass()">Unlock 💝</button>
+    <p id="err" style="color:red;"></p>
+  </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const modal = document.getElementById("modal");
+const passInput = document.getElementById("pass");
+const letterDiv = document.getElementById("letter-content");
+const nextBtn = document.getElementById("nextBtn");
+
+
+// Open envelope immediately on click
+envelope.onclick = () => {
+  openEnvelope();
+};
+
+/* 💌 open animation */
+function openEnvelope(){
+  envelope.classList.add("open");
+
+  heartBurst();
+  typeLetter();
+}
+
+/* ❤️ hearts burst */
+function heartBurst(){
+  for(let i=0;i<25;i++){
+    const h=document.createElement("div");
+    h.className="heart-burst";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="60vh";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+
+/* ✨ typewriter */
+const message = `
+My Dearest Goggs ❤️
+
+As Valentine's Day ✨arrives, my heart 💓 overflows with memories of the past two incredible years we've shared. From our first awkward movie 🎥 date where we saw everything in each other’s eyes 👀 except movie, to the quiet nights when we fight , ane maari j bhul hoi dar vakte 😅✨,je hoti nthi pn kn 😮‍💨every moment with you feels like a gift 🎁 I never knew I deserved. You've turned ordinary days into adventures and challenges simply by being by my side.
+
+What I love most is how you've become my best friend ✨, my confidante, and my greatest joy. Your smile 😊 lights up my world, your kindness inspires me, and your laughter is the soundtrack to my happiest days 😚😚. Tari aankh goggi JUST GORGEOUS 👀✨✨😚😚😚❤️❤️❤️❤️❤️❤️❤️😇Through it all, you've shown me what true partnership ,and holding hands through the storms.😇
+
+This Valentine's, I promise to keep cherishing you☺️, to make more memories😌, and to love you even deeper with every passing year. You are my forever valentine.
+
+All my love, always,  
+Duffer (G……yo)✨😚😂
+
+Yours always,
+
+`;
+
+function typeLetter(){
+  let i=0;
+  function type(){
+    if(i < message.length){
+      letterDiv.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(type,30);
+    } else {
+      nextBtn.classList.remove("hidden");
+    }
+  }
+  type();
+}
+</script>
+
+</body>
+</html>

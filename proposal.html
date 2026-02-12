@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Big Question ❓</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+    <div class="music-control" onclick="toggleMusic()">🎵 Play Music</div>
+
+    <div class="container">
+
+
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh;">
+            <h1 style="font-size: 2.5em; color: #c9184a; text-align: center; margin-bottom: 24px; font-family: 'Dancing Script', cursive, sans-serif;">Will You Be My Valentine? 🌹</h1>
+            <p style="font-size: 1.2em; color: #590d22; margin-bottom: 32px;">Please say yes! 🥺</p>
+            <div class="proposal-btns">
+                <button class="btn-yes" id="btn-yes">YES 💖</button>
+                <button class="btn-no" id="btn-no" onmouseover="moveButton()" onclick="moveButton()">NO 😅</button>
+            </div>
+        </div>
+
+    </div>
+
+        <script src="script.js"></script>
+        <script>
+            // Show cute message on YES
+            document.getElementById('btn-yes').addEventListener('click', function() {
+                const container = document.querySelector('.container > div');
+                container.innerHTML = `<h2 style="color:#c9184a; font-family:'Dancing Script',cursive,sans-serif; font-size:2.2em; text-align:center;">Yay! You made my day! 💖<br>Can't wait for more memories with you! 🥰</h2>`;
+            });
+        </script>
+</body>
+
+</html>

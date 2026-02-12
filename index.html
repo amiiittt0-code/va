@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+  </audio>
+  <div class="music-control" onclick="toggleMusic()">🎵 Play Music</div>
+
+  <div class="container">
+    <!-- The text here is used by JS for the effect -->
+    <h1 id="typewriter-text" data-text="Nupur ❤️ Will you be my Valentine?"></h1>
+
+    <br>
+    <p style="font-size: 1.3rem; opacity: 0.8;">I have something special to ask you...</p>
+
+    <button class="btn" id="read-letter-btn">Read My Letter 💌</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('read-letter-btn').onclick = function() {
+      window.location.href = 'letter.html';
+    };
+  </script>
+</body>
+
+</html>

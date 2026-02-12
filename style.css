@@ -1,0 +1,466 @@
+#nextBtn {
+    margin-top: 40px !important;
+}
+/* 🎨 SHARED STYLES & VARIABLES */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --text-color: #590d22;
+    --btn-color: #c9184a;
+    --btn-hover: #800f2f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-color);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Center content vertically too */
+}
+
+/* 🌈 ANIMATED BACKGROUND HEARTS */
+.bg-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-heart {
+    position: absolute;
+    bottom: -10vh;
+    background: rgba(255, 255, 255, 0.3);
+    clip-path: polygon(50% 0%, 100% 35%, 82% 100%, 50% 75%, 18% 100%, 0% 35%);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 🖼️ GLASSMORPHISM CONTAINER */
+.container {
+    position: relative;
+    z-index: 10;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 3rem;
+    margin: 2rem 1rem;
+    max-width: 800px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* 💖 TYPOGRAPHY */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #c9184a;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+h2,
+h3 {
+    color: #a4133c;
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* 🔘 BUTTONS */
+.btn {
+    display: inline-block;
+    background: var(--btn-color);
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    margin: 1rem 0;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+    background: var(--btn-hover);
+}
+
+/* 🎵 MUSIC CONTROL */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* ✨ SPECIFIC PAGE STYLES */
+
+/* --- Page 2: Memories --- */
+.gif-grid {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.cute-gif {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    animation: bounce 2s infinite ease-in-out;
+    background: white;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.slideshow-container {
+    position: relative;
+    max-width: 100%;
+    margin: 2rem auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: #fff;
+}
+
+.slide {
+    display: none;
+    animation: fade 1.5s;
+}
+
+.slide img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.caption {
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2rem;
+}
+
+@keyframes fade {
+    from {
+        opacity: .4
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+/* --- Page 3: Letter --- */
+.envelope-wrapper {
+    margin: 40px auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.letter-content {
+    display: none;
+    /* Hidden initially */
+    margin-top: 20px;
+    padding: 20px;
+    border: 2px dashed #ff4d6d;
+    background: #fff0f3;
+    border-radius: 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #800f2f;
+}
+
+/* --- Page 4: Proposal --- */
+.timer {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #800f2f;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+.proposal-btns {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.container > div, .container > form, .container > .proposal-btns {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn-yes,
+.btn-no {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    color: white;
+    position: static;
+}
+
+.btn-yes {
+    background: #2dc653;
+    left: 40%;
+    transform: translateX(-50%);
+}
+
+.btn-no {
+    background: #e5383b;
+    left: 60%;
+    transform: translateX(-50%);
+}
+
+/* --- Page 5: Surprise --- */
+.glowing-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: #ff4d6d;
+    text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+    animation: glow 1.5s ease-in-out infinite alternate;
+    margin-bottom: 2rem;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d;
+    }
+
+    to {
+        text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff0054;
+    }
+}
+
+/* UTILITIES */
+.hidden {
+    display: none;
+}
+
+/* 📸 COLLAGE STYLES */
+.collage-section {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: #FF6B6B;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.upload-btn:hover {
+    transform: scale(1.05);
+    background: #ee5253;
+}
+
+.upload-btn input {
+    display: none;
+}
+
+.collage-grid {
+    column-count: 3;
+    /* Masonry effect */
+    column-gap: 15px;
+    max-width: 100%;
+    margin-top: 10px;
+}
+
+.collage-item {
+    break-inside: avoid;
+    margin-bottom: 15px;
+    position: relative;
+    background: white;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+    animation: popIn 0.5s ease-out;
+}
+
+.collage-item:hover {
+    transform: scale(1.02) rotate(1deg);
+    z-index: 10;
+}
+
+.collage-item img {
+    width: 100%;
+    border-radius: 2px;
+    display: block;
+}
+
+/* Washi Tape Effect */
+.collage-tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-left: 1px dashed rgba(0, 0, 0, 0.1);
+    border-right: 1px dashed rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    opacity: 0.8;
+}
+
+.collage-placeholder {
+    grid-column: 1 / -1;
+    column-span: all;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px dashed #ffccd5;
+}
+
+/* Responsive Columns */
+@media (max-width: 768px) {
+    .collage-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .collage-grid {
+        column-count: 1;
+    }
+}
+
+/* 📸 URL Upload Styling */
+.url-upload {
+    margin: 16px 0 8px 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.url-upload input[type="text"] {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--secondary-color);
+    width: 220px;
+    font-size: 1em;
+}
+.url-upload button {
+    background: var(--btn-color);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.url-upload button:hover {
+    background: var(--btn-hover);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
